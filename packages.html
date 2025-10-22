@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tour Packages - Telangana Tourism</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f5f5f5;
+  color: #333;
+  margin: 0;
+  padding: 0;
+}
+header {
+  background-color: #005f8a;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+.packages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  padding: 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+.package-card {
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  padding: 20px;
+  text-align: center;
+}
+.package-card img {
+  width: 100%;
+  border-radius: 10px;
+  height: 180px;
+  object-fit: cover;
+}
+.package-card h3 {
+  color: #005f8a;
+  margin-top: 10px;
+}
+.package-card p { font-size: 0.95em; }
+.package-card button {
+  margin-top: 10px;
+  background-color: #0077b6;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.package-card button:hover { background-color: #005f8a; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Telangana Tourism Packages</h1>
+</header>
+
+<section class="packages">
+  <div class="package-card">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTcVmu_7JTZs1zaS0MRJ58oWLkj_UZmcZ_x7w&s" alt="Hyderabad City Tour">
+    <h3>Hyderabad City Tour</h3>
+    <p>Explore Charminar, Golconda Fort, and Ramoji Film City  in a day.</p>
+    <p><strong>Price:</strong> ₹1,999 per person</p>
+    <button onclick="showDetails('Hyderabad City Tour')">Details</button>
+    <button onclick="bookNow('Hyderabad City Tour')">Book Now</button>
+  </div>
+
+  <div class="package-card">
+    <img src="https://s3.ap-southeast-1.amazonaws.com/images.deccanchronicle.com/dc-Cover-9p7sib989iv43l5ik363fav9b7-20210702002251.Medi.jpeg" alt="Nagarjuna Sagar">
+    <h3>Nagarjuna Sagar Getaway</h3>
+    <p>Enjoy a serene weekend at the iconic Nagarjuna Sagar Dam.</p>
+    <p><strong>Price:</strong> ₹1,999 per person</p>
+    <button onclick="showDetails('Nagarjuna Sagar Getaway')">Details</button>
+    <button onclick="bookNow('Nagarjuna Sagar Getaway')">Book Now</button>
+  </div>
+
+  <div class="package-card">
+    <img src="https://media-cdn.tripadvisor.com/media/photo-c/1280x250/11/4f/dd/4b/number-of-falls-vary.jpg" alt="Adilabad Adventure">
+    <h3>Adilabad Adventure</h3>
+    <p>Waterfalls, forests,treking, and the ultimate escape into nature.</p>
+    <p><strong>Price:</strong> ₹2,999 per person</p>
+    <button onclick="showDetails('Adilabad Adventure')">Details</button>
+    <button onclick="bookNow('Adilabad Adventure')">Book Now</button>
+  </div>
+
+ <div class="package-card">
+    <img src="https://travelsetu.com/apps/uploads/new_destinations_photos/destination/2024/01/03/49b113024454bd78c7393f0b18ee0172_1000x1000.jpg" alt="Adilabad Adventure">
+    <h3>Nalgonda Nature</h3>
+    <p>Panagal Chaya Someshwara temple,pachalan someshwara temple,Udhay samudhram project,Ammavari gutta treking.</p>
+    <p><strong>Price:</strong> ₹1,999 per person</p>
+    <button onclick="showDetails('Nalgonda Nature')">Details</button>
+    <button onclick="bookNow('Nalgonda Nature')">Book Now</button>
+  </div>
+  <div class="package-card">
+    <img src="https://s7ap1.scene7.com/is/image/incredibleindia/2-kakatiya-rock-and-musical-garden-warangal-telangana-city-hero?qlt=82&ts=1726653480998" alt="Adilabad Adventure">
+    <h3>Warangal Wonders</h3>
+    <p> the Thousand Pillar Temple, the UNESCO World Heritage Site Ramappa Temple, Bhadrakali Temple, Laknavaram Lake with its unique hanging bridge, and the Eturnagaram Wildlife Sanctuary and the historic Warangal Fort. </p>
+    <p><strong>Price:</strong> ₹2,999 per person</p>
+    <button onclick="showDetails('Nalgonda Nature')">Details</button>
+    <button onclick="bookNow('Nalgonda Nature')">Book Now</button>
+  </div>
+  
+</section>
+
+<script>
+function showDetails(packageName) {
+  alert("More details about " + packageName + " coming soon!");
+}
+function bookNow(packageName) {
+  localStorage.setItem('selectedPackage', packageName);
+  window.location.href = 'booking.html';
+}
+</script>
+
+</body>
+</html>

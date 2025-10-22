@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adilabad Adventure - Telangana Tourism</title>
+<style>
+body { font-family: Arial; background: #f5f5f5; margin: 0; }
+header { background-color: #005f8a; color: white; padding: 20px; text-align: center; }
+.container { max-width: 900px; margin: 30px auto; background: white; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px gray; }
+img { width: 100%; border-radius: 10px; margin: 10px 0; }
+h2 { color: #005f8a; }
+button { background-color: #0077b6; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-top: 10px; }
+button:hover { background-color: #005f8a; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Adilabad Adventure</h1>
+</header>
+
+<div class="container">
+  <img src="https://imagedelivery.net/pyX3WeyB0txAwUsxwjq_eg/adilabad/w500" alt="Adilabad">
+  <h2>About Adilabad</h2>
+  <p>Adilabad is a lush region known for its dense forests and stunning waterfalls like Kuntala and Pochera. It’s a paradise for nature lovers and adventurers.</p>
+
+  <h2>Trip Plan</h2>
+  <ul>
+    <li><strong>Day 1:</strong> Kuntala Waterfalls Exploration</li>
+    <li><strong>Day 2:</strong> Pochera Falls and Local Tribal Market</li>
+    <li><strong>Day 3:</strong> Kawal Wildlife Sanctuary Safari</li>
+  </ul>
+
+  <button onclick="bookNow('Adilabad Adventure')">Book Now</button>
+</div>
+
+<script>
+function bookNow(pkg) {
+  localStorage.setItem('selectedPackage', pkg);
+  window.location.href = 'booking.html';
+}
+</script>
+</body>
+</html>

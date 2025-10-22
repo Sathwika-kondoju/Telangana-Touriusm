@@ -1,0 +1,119 @@
+/* Global Styles */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-image: url('https://www.shutterstock.com/image-vector/hyderabad-skyline-telangana-india-this-260nw-1239650761.jpg'); /* Add your background image */
+    background-size: cover;
+    background-position: center center;
+    background-attachment: fixed;
+    color: white;
+}
+/* Telangana logo styling */
+.logo {
+    position: fixed;
+    top: 0px;
+    left: 0px; /* change to 'right: 10px;' if you want it on the right */
+    width: 104px;
+    height: 100px;
+    z-index: 1000;
+}
+header {
+    background-color:  #005f8a;;
+    color: white;
+    padding: 10px 0;
+    text-align: center;
+}
+
+nav ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+nav ul li {
+    display: inline;
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Signup Section */
+.signup {
+    background-color: rgba(0, 0, 0, 0.7); /* Semi-transparent dark background for form */
+    width: 100%;
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.signup h2 {
+    text-align: center;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 5px;
+    color: #fff;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #fff;
+    color: #333;
+}
+
+.input-group input:focus {
+    border-color: #0077b6;
+    outline: none;
+}
+
+.input-group button {
+    width: 100%;
+    padding: 12px;
+    background-color: #0077b6;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+.input-group button:hover {
+    background-color: #005f8f;
+}
+
+.signup p {
+    text-align: center;
+    color: #fff;
+}
+
+.signup p a {
+    color: #0077b6;
+    text-decoration: none;
+}
+
+footer {
+    text-align: center;
+    background-color: #005f8a;
+    color: white;
+    padding: 10px;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
+}

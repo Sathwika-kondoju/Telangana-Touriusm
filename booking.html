@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking - Telangana Tourism</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body {
+  background-color: #f0f8ff;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.booking-form {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+  width: 400px;
+  text-align: center;
+}
+.booking-form h2 {
+  color: #005f8a;
+  margin-bottom: 20px;
+}
+.booking-form input, .booking-form select {
+  width: 90%;
+  padding: 10px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+.booking-form button {
+  margin-top: 15px;
+  background-color: #0077b6;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.booking-form button:hover { background-color: #005f8a; }
+</style>
+</head>
+<body>
+
+<div class="booking-form">
+  <h2>Book Your Trip</h2>
+  <p id="selectedPackage"></p>
+
+  <input type="text" id="fullName" placeholder="Full Name" required><br>
+  <input type="tel" id="phone" placeholder="Phone Number" required><br>
+  <input type="email" id="email" placeholder="Email" required><br>
+  <input type="text" id="pickup" placeholder="Pickup Point" required><br>
+  <input type="text" id="proof" placeholder="Proof Card (Aadhar / ID)" required><br>
+  <input type="date" id="date" required><br>
+  <input type="number" id="people" placeholder="Number of People" required><br>
+
+  <select id="payment">
+    <option value="">Select Payment Method</option>
+    <option value="Google Pay">Google Pay</option>
+    <option value="PhonePe">PhonePe</option>
+    <option value="Paytm">Paytm</option>
+  </select><br>
+
+  <button onclick="proceedToPay()">Proceed to Pay</button>
+</div>
+
+<script>
+const pkg = localStorage.getItem('selectedPackage');
+document.getElementById('selectedPackage').textContent = "Package: " + (pkg || "Not Selected");
+
+function proceedToPay() {
+  const name = document.getElementById('fullName').value;
+  const phone = document.getElementById('phone').value;
+  const email = document.getElementById('email').value;
+  const pickup = document.getElementById('pickup').value;
+  const proof = document.getElementById('proof').value;
+  const date = document.getElementById('date').value;
+  const people = document.getElementById('people').value;
+  const payment = document.getElementById('payment').value;
+
+  if (!name || !phone || !email || !pickup || !proof || !date || !people || !payment) {
+    alert("Please fill all fields.");
+    return;
+  }
+
+  // simulate UPI redirect
+  alert("Redirecting to " + payment + " for payment...");
+  
+  setTimeout(() => {
+    // store booking info
+    const booking = { name, phone, email, pickup, proof, date, people, payment, pkg };
+    localStorage.setItem('bookingInfo', JSON.stringify(booking));
+    window.location.href = 'confirmation.html';
+  }, 1500);
+}
+</script>
+
+</body>
+</html>

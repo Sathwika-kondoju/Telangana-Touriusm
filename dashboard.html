@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - Telangana Tourism</title>
+<link rel="stylesheet" href="style.css">
+<style>
+    header {
+    background-color: #005f8a;
+    color: white;
+    text-align: center;
+    padding: 20px 0; /* increased from 10px to 20px to move it down */
+    margin-top: 0px; /* add margin to move it slightly down */
+}
+.logo {
+    position: fixed;
+    top: 1px;
+    left: px; /* change to 'right: 10px;' if you want it on the right */
+    width: 104px;
+    height: 80px;
+    z-index: 1000;
+}
+
+.profile-section {
+    position: absolute;
+    top: 10px;
+    right: 30px;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+}
+.profile-section img {
+    width: 40px; height: 40px; border-radius: 50%; cursor: pointer; border: 2px solid white;
+}
+nav ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+nav ul li {
+    display: inline;
+    margin: 0 15px;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+</style>
+</head>
+<body>
+<img class="logo" src="https://akm-img-a-in.tosshub.com/businesstoday/images/story/201405/telangana-govt_660_053114102100.jpg">
+
+<header>
+    <h1>Telangana Tourism</h1>
+     <nav>
+            <ul>
+                
+                <li><a href="services.html">Services</a></li>
+                <li><a href="attractions.html">Attractive Places</a></li>
+                <li><a href="booking.html">Booking</a></li>
+                <li><a href="SElogin.html">Login</a></li>
+                <li><a href="signupSE.html">SignUp</a></li>
+            </ul>
+        </nav>
+</header>
+
+<div class="profile-section">
+    <span id="welcomeText">Welcome</span>
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" id="profileIcon" alt="Profile">
+</div>
+
+<section class="home">
+    <center>
+        <h2>Welcome to Telangana Tourism!</h2>
+        <p>Explore the beauty of Telangana with us!</p>
+    </center>
+</section>
+
+<footer>
+    <p>&copy; 2025 Telangana Tourism</p>
+</footer>
+
+<script>
+// Check logged in user
+const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+if(!currentUser){
+    alert("No user found. Redirecting to home page.");
+    window.location.href = "SE project.html";
+} else {
+    document.getElementById("welcomeText").textContent = `Welcome, ${currentUser.name}`;
+}
+
+// Profile icon click
+document.getElementById("profileIcon").addEventListener("click", () => {
+    window.location.href = "profile.html";
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Booking Confirmation - Telangana Tourism</title>
+<link rel="stylesheet" href="style.css">
+<style>
+body {
+  background-color: #f0f8ff;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+header {
+  background-color: #005f8a;
+  color: white;
+  padding: 20px;
+}
+.confirmation-container {
+  max-width: 700px;
+  margin: 40px auto;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(0,0,0,0.2);
+  padding: 30px;
+}
+.confirmation-container h2 {
+  color: #0077b6;
+}
+.details {
+  text-align: left;
+  margin-top: 20px;
+  font-size: 1.05em;
+}
+.details p {
+  margin: 8px 0;
+}
+#map {
+  margin-top: 20px;
+  width: 100%;
+  height: 350px;
+  border-radius: 10px;
+}
+footer {
+  margin-top: 20px;
+  padding: 15px;
+  background-color: #005f8a;
+  color: white;
+}
+.btn {
+  background-color: #0077b6;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+.btn:hover {
+  background-color: #005f8a;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Telangana Tourism</h1>
+</header>
+
+<div class="confirmation-container">
+  <h2>🎉 Booking Confirmed!</h2>
+  <p>Thank you for booking with Telangana Tourism.</p>
+
+  <div class="details" id="bookingDetails"></div>
+
+  <div id="map"></div>
+
+  <button class="btn" onclick="goToPackages()">Explore More Packages</button>
+</div>
+
+<footer>
+  <p>© 2025 Telangana Tourism</p>
+</footer>
+
+<script>
+const booking = JSON.parse(localStorage.getItem('bookingInfo'));
+
+if (!booking) {
+  alert("No booking details found!");
+  window.location.href = "packages.html";
+} else {
+  document.getElementById("bookingDetails").innerHTML = `
+    <p><strong>Package:</strong> ${booking.pkg}</p>
+    <p><strong>Name:</strong> ${booking.name}</p>
+    <p><strong>Email:</strong> ${booking.email}</p>
+    <p><strong>Phone:</strong> ${booking.phone}</p>
+    <p><strong>Pickup Point:</strong> ${booking.pickup}</p>
+    <p><strong>Date:</strong> ${booking.date}</p>
+    <p><strong>No. of People:</strong> ${booking.people}</p>
+    <p><strong>Payment:</strong> ${booking.payment}</p>
+  `;
+
+  // Simulate SMS confirmation
+  setTimeout(() => {
+    alert("📩 SMS Sent: Your booking for " + booking.pkg + " is confirmed!");
+  }, 1000);
+}
+
+// Package destination coordinates
+const destinations = {
+  "Hyderabad City Tour": { lat: 17.3850, lng: 78.4867 },
+  "Nagarjuna Sagar Getaway": { lat: 16.5449, lng: 79.3164 },
+  "Adilabad Adventure": { lat: 19.6660, lng: 78.5330 },
+};
+
+// Initialize map
+function initMap() {
+  const pkg = booking ? booking.pkg : "Hyderabad City Tour";
+  const destination = destinations[pkg] || destinations["Hyderabad City Tour"];
+
+  const map = new google.maps.Map(document.getElementById("map"), {
+    zoom: 7,
+    center: destination,
+  });
+
+  // Add destination marker
+  new google.maps.Marker({
+    position: destination,
+    map,
+    title: pkg + " Destination",
+    icon: "http://maps.google.com/mapfiles/ms/icons/green-dot.png",
+  });
+
+  // Try to get user's current location
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        const userLocation = {
+          lat: pos.coords.latitude,
+          lng: pos.coords.longitude,
+        };
+
+        new google.maps.Marker({
+          position: userLocation,
+          map,
+          title: "Your Current Location",
+        });
+
+        const bounds = new google.maps.LatLngBounds();
+        bounds.extend(userLocation);
+        bounds.extend(destination);
+        map.fitBounds(bounds);
+      },
+      () => alert("Unable to get your current location.")
+    );
+  }
+}
+
+function goToPackages() {
+  window.location.href = "packages.html";
+}
+</script>
+
+<!-- Replace YOUR_API_KEY below with your real Google Maps API key -->
+<script async defer src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap"></script>
+
+
+</body>
+</html>
